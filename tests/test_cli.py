@@ -1,5 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
+import hashlib
 import json
 import os
 import re
@@ -136,6 +137,8 @@ def test_json_has_every_sample_with_versions_and_date(mixed):
     assert [s["id"] for s in report["scanners"]] == IDS
     for scanner in report["scanners"]:
         assert [(r["file"], r["kind"]) for r in scanner["results"]] == [(e["file"], e["kind"]) for e in MANIFEST]
+    assert report["sample_sha256"] == {
+        e["file"]: hashlib.sha256((SAMPLES / e["file"]).read_bytes()).hexdigest() for e in MANIFEST}
     ghost = by_id(mixed[1])["ghostrules"]
     assert (ghost["version"], ghost["adapter_checked_with"]) == ("9.9.9", "0.6.1")
     outcomes = {r["file"]: r["outcome"] for r in ghost["results"]}
@@ -211,6 +214,15 @@ def test_scanner_on_path_is_found(tmp_path, mixed):
     run = cli(folder, "--json")
     assert run.returncode == 0, run.stderr
     assert by_id(run)["ghostrules"] == by_id(mixed[1])["ghostrules"]
+
+
+def test_output_option_writes_the_same_report_to_a_file(tmp_path, nothing):
+    target = tmp_path / "report.json"
+    run = cli(tmp_path, "--json", "--output", str(target))
+    assert (run.returncode, run.stdout) == (0, ""), run.stderr
+    saved, printed = json.loads(target.read_text("utf-8")), json.loads(nothing[1].stdout)
+    assert saved.pop("date") and printed.pop("date")
+    assert saved == printed
 
 
 @pytest.mark.parametrize("value", ["ghostrules", "unknown=x.py", "ghostrules=no-such-file.py"])

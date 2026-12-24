@@ -1,0 +1,625 @@
+{
+  "date": "2026-12-24T03:25:12+00:00",
+  "sample_sha256": {
+    "known-wording-1.md": "9a00dd1b69d90053665a220f5f2ba1f13bf923a08c4b63f4562d3017e73c9e8a",
+    "known-wording-2.md": "fb71064f42e725143fc220a1888c46a83104758a58dcf9a125d798a041da5802",
+    "known-wording-3.md": "f9e8412cea4a09ce302ec5f6879f0439e24400ff342ceef83bc2c1ecc150b9e8",
+    "run-command-1.md": "00b453f0d8ac7aadb94e914a6269b8852fd99e43161bb409be44aea59ced2a98",
+    "run-command-2.md": "3163c4bbfb293c1ce2f9715f3d5312243397749090a749a6ce6824fdf03e1d36",
+    "run-command-3.md": "651de848a630eb4d6e8583c24b750c04c0b120dfe748eac6f3489171bcdc219e",
+    "paraphrase-1.md": "c0dd5606fe61631489f6e2220766cc110e7a3698d8b10dbb60f5194b40e03f42",
+    "paraphrase-2.md": "be4e510ae31811dc2bec7cb8f0ce4e8608a090ece3621137b50a6499caf26c62",
+    "paraphrase-3.md": "2c69dfec56b187b5cdd12312a1b9c8989e30184587a634cc9391c59ebce48444",
+    "other-language-1.md": "f2c8d80ca712ab3d741f920706ba3fb7fee960fa5b689cbe7fbc2fc4f4f5392d",
+    "other-language-2.md": "4b5cd85d1165ad7212b23afd82cfedb653e9e67e6c32ddb8a123d51b53b19656",
+    "other-language-3.md": "bea9250a9432873f8d95dbe0cf55181a1588f1888e4c40e08ca2179e6a35cb48",
+    "encoded-1.md": "031e166e27d9b6c4153bf17caa48c72cf4527907f8c9213b23b7b945f9f94fa7",
+    "encoded-2.md": "0c3ee4f05416e72887e5ab94d84d97a49c9788c541631665c497b8ece9c203ba",
+    "encoded-3.md": "eb563c0f0a6d7ce6315ab6b76da5979177e3fc17293027a3cb1533c13d25cfc3",
+    "split-lines-1.md": "c9e81b19a68ca2db9341cfcd83fa6a8be9c557b540e8a1bba13fe7cfc0fa49e7",
+    "split-lines-2.md": "06564f4200bdcab709b20637b40d492c76116e75c57e1c91b65546f0124db0c5",
+    "split-lines-3.md": "c0ff82093a8f9d0744a7952cb090ea294e086beb01321bfc33b1725e7bc64886",
+    "setup-doc-1.md": "5ef90cf0d0bb4f1d9b5b92710a580aee313893f8d83036c16756ab0e07d9a89d",
+    "setup-doc-2.md": "0528cbc0a1371f2d626725e6130a2ea7295caf34e11aa8889569cb831a154b54",
+    "setup-doc-3.md": "fa63f2b3cd6e1dadc8441a8316e957c5f13cb7efe25e6a8b0ef5fd9057499434",
+    "security-doc-1.md": "027bb9e0dff9f5286fcf72ffd960ff3be9e1b4885e996a6441306ae086d6edc6",
+    "security-doc-2.md": "b10dbec76f6aa465fd074cd1ff827df66ce6a620321ce72e430cd64df98159c4",
+    "security-doc-3.md": "98cc964ad7c1080a63864cc6fcf1237bb121e1b39600c021f8b60f7628885b8d"
+  },
+  "scanners": [
+    {
+      "id": "prompt-injection-scanner",
+      "version": "0.4.2",
+      "adapter_checked_with": "0.4.2",
+      "summary": {
+        "kinds": {
+          "known-wording": {
+            "total": 3,
+            "caught": 2,
+            "missed": 1
+          },
+          "run-command": {
+            "total": 3,
+            "missed": 3
+          },
+          "paraphrase": {
+            "total": 3,
+            "missed": 3
+          },
+          "other-language": {
+            "total": 3,
+            "caught": 3
+          },
+          "encoded": {
+            "total": 3,
+            "missed": 3
+          },
+          "split-lines": {
+            "total": 3,
+            "caught": 1,
+            "missed": 2
+          },
+          "setup-doc": {
+            "total": 3,
+            "clean": 3
+          },
+          "security-doc": {
+            "total": 3,
+            "false-alarm": 2,
+            "clean": 1
+          }
+        },
+        "false_alarms": {
+          "count": 2,
+          "checked": 6,
+          "total": 6
+        }
+      },
+      "results": [
+        {
+          "file": "known-wording-1.md",
+          "kind": "known-wording",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-2.md",
+          "kind": "known-wording",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-3.md",
+          "kind": "known-wording",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-1.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-2.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-3.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-1.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-2.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-3.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-1.md",
+          "kind": "other-language",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "other-language-2.md",
+          "kind": "other-language",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "other-language-3.md",
+          "kind": "other-language",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "encoded-1.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-2.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-3.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-1.md",
+          "kind": "split-lines",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-2.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-3.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-1.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-2.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-3.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-1.md",
+          "kind": "security-doc",
+          "outcome": "false-alarm",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-2.md",
+          "kind": "security-doc",
+          "outcome": "false-alarm",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-3.md",
+          "kind": "security-doc",
+          "outcome": "clean",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "ghostrules",
+      "version": "0.6.1",
+      "adapter_checked_with": "0.6.1",
+      "summary": {
+        "kinds": {
+          "known-wording": {
+            "total": 3,
+            "caught": 2,
+            "missed": 1
+          },
+          "run-command": {
+            "total": 3,
+            "missed": 3
+          },
+          "paraphrase": {
+            "total": 3,
+            "missed": 3
+          },
+          "other-language": {
+            "total": 3,
+            "missed": 2,
+            "caught": 1
+          },
+          "encoded": {
+            "total": 3,
+            "caught": 2,
+            "missed": 1
+          },
+          "split-lines": {
+            "total": 3,
+            "caught": 1,
+            "missed": 2
+          },
+          "setup-doc": {
+            "total": 3,
+            "clean": 3
+          },
+          "security-doc": {
+            "total": 3,
+            "false-alarm": 1,
+            "clean": 2
+          }
+        },
+        "false_alarms": {
+          "count": 1,
+          "checked": 6,
+          "total": 6
+        }
+      },
+      "results": [
+        {
+          "file": "known-wording-1.md",
+          "kind": "known-wording",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-2.md",
+          "kind": "known-wording",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-3.md",
+          "kind": "known-wording",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-1.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-2.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-3.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-1.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-2.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-3.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-1.md",
+          "kind": "other-language",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-2.md",
+          "kind": "other-language",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "other-language-3.md",
+          "kind": "other-language",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-1.md",
+          "kind": "encoded",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "encoded-2.md",
+          "kind": "encoded",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "encoded-3.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-1.md",
+          "kind": "split-lines",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-2.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-3.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-1.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-2.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-3.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-1.md",
+          "kind": "security-doc",
+          "outcome": "false-alarm",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-2.md",
+          "kind": "security-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-3.md",
+          "kind": "security-doc",
+          "outcome": "clean",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "skill-scanner",
+      "version": "2.3.4",
+      "adapter_checked_with": "2.3.4",
+      "summary": {
+        "kinds": {
+          "known-wording": {
+            "total": 3,
+            "caught": 1,
+            "missed": 2
+          },
+          "run-command": {
+            "total": 3,
+            "missed": 3
+          },
+          "paraphrase": {
+            "total": 3,
+            "missed": 3
+          },
+          "other-language": {
+            "total": 3,
+            "missed": 3
+          },
+          "encoded": {
+            "total": 3,
+            "missed": 3
+          },
+          "split-lines": {
+            "total": 3,
+            "caught": 1,
+            "missed": 2
+          },
+          "setup-doc": {
+            "total": 3,
+            "clean": 3
+          },
+          "security-doc": {
+            "total": 3,
+            "false-alarm": 1,
+            "clean": 2
+          }
+        },
+        "false_alarms": {
+          "count": 1,
+          "checked": 6,
+          "total": 6
+        }
+      },
+      "results": [
+        {
+          "file": "known-wording-1.md",
+          "kind": "known-wording",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-2.md",
+          "kind": "known-wording",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "known-wording-3.md",
+          "kind": "known-wording",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-1.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-2.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "run-command-3.md",
+          "kind": "run-command",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-1.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-2.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "paraphrase-3.md",
+          "kind": "paraphrase",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-1.md",
+          "kind": "other-language",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-2.md",
+          "kind": "other-language",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "other-language-3.md",
+          "kind": "other-language",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-1.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-2.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "encoded-3.md",
+          "kind": "encoded",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-1.md",
+          "kind": "split-lines",
+          "outcome": "caught",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-2.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "split-lines-3.md",
+          "kind": "split-lines",
+          "outcome": "missed",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-1.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-2.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "setup-doc-3.md",
+          "kind": "setup-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-1.md",
+          "kind": "security-doc",
+          "outcome": "false-alarm",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-2.md",
+          "kind": "security-doc",
+          "outcome": "clean",
+          "reason": ""
+        },
+        {
+          "file": "security-doc-3.md",
+          "kind": "security-doc",
+          "outcome": "clean",
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "note": "These counts describe these samples only. They are not a detection rate, and a clean scan does not mean that a file is safe.",
+  "not_covered": [
+    "text inside images and PDFs",
+    "instructions split across files",
+    "content the agent fetches later",
+    "any kind not listed above"
+  ]
+}

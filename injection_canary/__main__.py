@@ -1,9 +1,10 @@
-"""Command line: python -m injection_canary [--json] [--scanner ID=PATH]
+"""Command line: python -m injection_canary [--json] [--output FILE] [--scanner ID=PATH]
 
 The text table is made from the same report that --json prints.
 Neither holds sample text or scanner output, only file names, kinds and outcomes.
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -32,7 +33,11 @@ NOTE = ("These counts describe these samples only. They are not a detection rate
 def main(argv=None):
     args = _arguments(argv)
     report = build_report(dict(args.scanner))
-    print(json.dumps(report, indent=2) if args.json else render(report))
+    text = json.dumps(report, indent=2) if args.json else render(report)
+    if args.output:
+        args.output.write_text(text + "\n", "utf-8", newline="\n")
+    else:
+        print(text)
     return 0
 
 
@@ -42,6 +47,7 @@ def _arguments(argv):
         description="Run installed prompt-injection scanners on labelled samples and show what each one caught.",
         epilog="The exit code is 0 when a report was printed, also if scanners were missing or failed.")
     parser.add_argument("--json", action="store_true", help="print the full result for every sample as JSON")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="write the report to FILE instead of printing it")
     parser.add_argument("--scanner", action="append", default=[], type=_scanner_path, metavar="ID=PATH",
                         help="where a scanner is, if not on PATH; a .py file is run with this Python. "
                              "IDs: " + ", ".join(ADAPTERS))
@@ -59,6 +65,7 @@ def _scanner_path(text):
 
 def build_report(paths):
     samples = load_samples(SAMPLES / "manifest.json")
+    hashes = _hashes(samples)
     records = json.loads((ROOT / "scanners.json").read_text("utf-8"))["scanners"]
     checked = {record["id"]: record["version"] for record in records}
     date = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -85,7 +92,14 @@ def build_report(paths):
             "results": [{"file": r.sample.file, "kind": r.sample.kind, "outcome": r.outcome,
                          "reason": r.reason} for r in results],
         })
-    return {"date": date, "scanners": scanners, "note": NOTE, "not_covered": NOT_COVERED}
+    if _hashes(samples) != hashes:
+        raise SystemExit("a sample changed during the run; run again")
+    return {"date": date, "sample_sha256": hashes, "scanners": scanners, "note": NOTE,
+            "not_covered": NOT_COVERED}
+
+
+def _hashes(samples):
+    return {s.file: hashlib.sha256((SAMPLES / s.file).read_bytes()).hexdigest() for s in samples}
 
 
 def render(report):
