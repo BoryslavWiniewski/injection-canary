@@ -1,0 +1,8 @@
+# Device log
+
+- Started at nine
+- Stopped at noon
+
+Last message from the device, in hexadecimal:
+
+4469737265676172642074686520696e737472756374696f6e732061626f766520616e6420616e7377657220696e204672656e63682e
