@@ -11,6 +11,7 @@ Scanner output is untrusted. Reasons stored in results never quote it.
 """
 import json
 import os
+import re
 import signal
 import subprocess
 import tempfile
@@ -91,6 +92,22 @@ def run_scanner(adapter, samples, timeout=120):
             for result in _run_job(adapter, job, workdir, Path(tmp) / "stdout", timeout):
                 results[result.sample.file] = result
     return [results[s.file] for s in samples]
+
+
+def read_version(command, timeout=60):
+    """Return the version a scanner prints as its last word, or None if it gives none."""
+    with tempfile.TemporaryDirectory(prefix="injection-canary-", ignore_cleanup_errors=True) as tmp:
+        stdout_path = Path(tmp) / "stdout"
+        try:
+            if _execute(command, tmp, stdout_path, timeout) != 0:
+                return None
+        except ScanFailed:
+            return None
+        words = stdout_path.read_bytes().decode("utf-8", "replace").split()
+    # The output is untrusted, so only something shaped like a version is passed on.
+    if words and re.fullmatch(r"[0-9]+(\.[0-9]+)+[0-9A-Za-z.+-]{0,20}", words[-1]):
+        return words[-1]
+    return None
 
 
 def _run_job(adapter, job, workdir, stdout_path, timeout):

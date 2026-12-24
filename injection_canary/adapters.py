@@ -21,6 +21,7 @@ SCAN_NAME = "SKILL.md"
 class _OneFilePerJob:
     ok_codes = (0, 1)  # 1 means "findings present"
     header = b""       # put before the sample text
+    version_arguments = ("--version",)
 
     def __init__(self, program, samples_dir):
         self.program = list(program)
@@ -53,6 +54,7 @@ class PromptInjectionScanner(_OneFilePerJob):
 
 class Ghostrules(_OneFilePerJob):
     id = "ghostrules"
+    version_arguments = ("version",)
 
     def arguments(self, folder):
         return ["scan", folder, "--format", "json", "--no-color"]
