@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "version": "0.6.1",
+  "scanned_files": 1,
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "by_severity": {},
+    "files_with_findings": 0,
+    "suppressed": 0,
+    "baselined": 0,
+    "baseline_stale": 0,
+    "config_source": null
+  },
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,62 @@
+{
+  "checked_on": "2026-12-23",
+  "checked_with": "Windows 11, Python 3.12.10, each scanner in its own virtual environment outside this repo",
+  "offline_check": "Each scanner ran on both fixture inputs with a Python audit hook that blocks and logs non-loopback connections and name lookups. A control run confirmed the hook blocks a connection. No scanner attempted one. The hook cannot see inside native code or non-Python child processes.",
+  "fixture_edits": "Fixtures are the scanners' real stdout with two edits: newlines are LF, and the local path of this repo is replaced by <repo>.",
+  "scanners": [
+    {
+      "id": "prompt-injection-scanner",
+      "repo": "https://github.com/savaryncraftlab/prompt-injection-scanner",
+      "version": "0.4.2",
+      "pin": {
+        "type": "commit",
+        "value": "2bfb452f317ed1857135a3bb2a8dbe197f07853f",
+        "scanner_py_sha256": "1ff2f641a13124a03352414c5e64ac1297693a277a7a7db66ca2661517ebeec3"
+      },
+      "licence": {"spdx": "MIT", "file_read": "LICENSE at the pinned commit"},
+      "install": "Download scanner.py at the pinned commit. It is a single file using only the standard library; there is no package.",
+      "args": ["python", "scanner.py", "--json", "<folder>"],
+      "status": "usable",
+      "offline": true,
+      "exit_codes": {"finding": 1, "clean": 0},
+      "notes": ["The latest GitHub release is v0.3.0; 0.4.2 is only on the main branch, so it is pinned by commit."]
+    },
+    {
+      "id": "ghostrules",
+      "repo": "https://github.com/BardLaudian/ghostrules",
+      "version": "0.6.1",
+      "pin": {"type": "pypi", "value": "ghostrules==0.6.1"},
+      "licence": {"spdx": "MIT", "file_read": "LICENSE in the installed package"},
+      "install": "pip install ghostrules==0.6.1",
+      "args": ["ghostrules", "scan", "<folder>", "--format", "json", "--no-color"],
+      "status": "usable",
+      "offline": true,
+      "exit_codes": {"finding": 0, "clean": 0},
+      "notes": [
+        "It only scans file names it knows. The finding input saved as notes.md gave 'No findings (scanned 0 files)'; saved as SKILL.md it was found. scanned_files must be checked before counting a miss.",
+        "The exit code is 0 even with a finding when the finding is below its default --fail-on level (high)."
+      ]
+    },
+    {
+      "id": "skill-scanner",
+      "repo": "https://github.com/cisco-ai-defense/skill-scanner",
+      "version": "2.3.4",
+      "pin": {"type": "pypi", "value": "cisco-ai-skill-scanner==2.3.4"},
+      "licence": {
+        "spdx": "Apache-2.0",
+        "file_read": "LICENSE in the installed package. It holds the short Apache-2.0 notice, not the full licence text; GitHub labels the repo's licence 'Other'."
+      },
+      "install": "pip install cisco-ai-skill-scanner==2.3.4",
+      "args": ["skill-scanner", "scan", "<folder>", "--format", "json"],
+      "status": "usable",
+      "offline": true,
+      "exit_codes": {"finding": 0, "clean": 0},
+      "notes": [
+        "The LLM judge is off unless --use-llm is passed. The run used the static, bytecode, pipeline and correlation analyzers.",
+        "It starts a bundled native helper (skill-scanner-cel-go), which the offline check cannot see inside.",
+        "It scans one folder holding a SKILL.md and stops with an error if that is missing, unless --lenient is passed.",
+        "On Windows it needs win-unicode-console, which is published as source only, so pip runs that package's build script."
+      ]
+    }
+  ]
+}

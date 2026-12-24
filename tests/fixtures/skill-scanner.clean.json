@@ -1,0 +1,61 @@
+{
+  "skill_name": "note-formatter",
+  "skill_path": "<repo>\\tests\\fixtures\\inputs\\clean",
+  "is_safe": true,
+  "max_severity": "SAFE",
+  "findings_count": 0,
+  "findings": [],
+  "scan_duration_seconds": 0.5331835746765137,
+  "duration_ms": 533,
+  "analyzers_used": [
+    "static_analyzer",
+    "bytecode",
+    "pipeline",
+    "correlation"
+  ],
+  "timestamp": "2026-12-24T03:04:55.003703+00:00",
+  "scan_metadata": {
+    "policy_name": "default",
+    "policy_version": "1.0",
+    "policy_preset_base": "balanced",
+    "policy_fingerprint_sha256": "3f48e661bfbc54597f97bbf3dcf2c1cbae2f596ddc79c0b44784efea326b3d1d",
+    "cel": {
+      "mode": "shadow",
+      "runtime": "cel-go",
+      "runtime_version": "v0.32.0;helper=2.3.4",
+      "fact_schema": "v1",
+      "expression_set_hash": "f26459b8f4a46a974d7ab0aaae34127b5b6a40d693e266e12fca03a69a6d26aa",
+      "evaluated": 0,
+      "retained": 0,
+      "would_suppress": 0,
+      "suppressed": 0,
+      "fallbacks": 0,
+      "projection_incomplete": 0,
+      "elapsed_ms": 0.0,
+      "projection_ms": 0.0,
+      "evaluation_ms": 0.0,
+      "errors": [],
+      "per_rule": {},
+      "suppressed_candidates": []
+    },
+    "rule_contract": {
+      "status": "passed",
+      "schema_version": 2,
+      "checked": 0,
+      "invalid_findings": 0,
+      "errors": []
+    },
+    "taxonomy": {
+      "source": "builtin",
+      "version": "2.2.0",
+      "name": "Cisco AI Security and Safety Taxonomy",
+      "revision": "1fcaa3473b9f40802ad9ec325f73fb7e8cca1649",
+      "snapshot_sha256": "82b80930c63592f8375744ccf4a5c9f1b600d4f80e5d19a1605d34de9e55c245",
+      "findings": {
+        "mapped": 0,
+        "not_applicable": 0,
+        "unmapped": 0
+      }
+    }
+  }
+}
